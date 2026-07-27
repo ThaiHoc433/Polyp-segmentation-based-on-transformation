@@ -5,8 +5,8 @@ import cv2
 import numpy as np
 
 from core import classify_failure, compute_metrics, prepare_gt, run_pipeline
-from core.config import PipelineConfig
 from core.reporting import make_montage, save_step
+from scripts.run_batch import load_config
 
 IMAGES_DIR = Path("raw/kvasir-seg/images")
 MASKS_DIR = Path("raw/kvasir-seg/masks")
@@ -40,7 +40,7 @@ def main():
     gt_path = Path(gt_arg) if gt_arg else MASKS_DIR / f"{image_id}.jpg"
     gt_raw = cv2.imread(str(gt_path), cv2.IMREAD_GRAYSCALE) if gt_path.exists() else None
 
-    cfg = PipelineConfig()
+    cfg = load_config()
     result = run_pipeline(img, cfg)
     a, c, b = result.phase_a, result.phase_c, result.phase_b
 
