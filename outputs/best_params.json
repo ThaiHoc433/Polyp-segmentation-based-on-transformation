@@ -1,0 +1,6 @@
+{
+  "otsu_invert": false,
+  "watershed_fg_ratio": 0.3,
+  "slic_energy_weight": 0.6,
+  "val_dice": 0.4084530597306175
+}
